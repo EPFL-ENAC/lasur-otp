@@ -1,0 +1,9 @@
+# Read by the Trivy scan of the deploy workflow (gate before push).
+# otp.jar is the OTP 1.5.0 shaded jar from Maven Central: its bundled libraries
+# (jackson-databind, logback, netty, guava, ...) cannot be upgraded without
+# moving to OTP 2.x, which drops --analyst and multiple routers.
+# The weekly registry scan (registry-scan.yml) ignores this file, so the jar's
+# findings still show under Security > Code scanning.
+scan:
+  skip-files:
+    - opt/otp/otp.jar
